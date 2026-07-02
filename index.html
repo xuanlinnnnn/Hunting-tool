@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hunting-tool &mdash; Detection Companion</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0B0E14;
+      color: #EDF2F7;
+      font-family: 'Inter', system-ui, sans-serif;
+      text-align: center;
+      padding: 2rem;
+      box-sizing: border-box;
+    }
+    .wrap { max-width: 640px; }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    p { color: #9AA5B1; line-height: 1.6; }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #37E8A0;
+      border: 1px solid #37E8A0;
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      margin-bottom: 1rem;
+    }
+    a {
+      color: #4EA1FF;
+    }
+    .list {
+      text-align: left;
+      margin-top: 1.5rem;
+      background: #131826;
+      border: 1px solid #232B3D;
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+    }
+    .list code { color: #37E8A0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">Detection Tooling &middot; Work in Progress</div>
+    <h1>Hunting-tool</h1>
+    <p>
+      Detection companion for the <a href="https://github.com/xuanlinnnnn/KillChainRail_APT_Demo" target="_blank" rel="noopener">KillChainRail APT Simulation</a>.
+      Each detector here maps to a kill-chain stage and MITRE ATT&amp;CK technique demonstrated in that project.
+    </p>
+    <div class="list">
+      <div><code>detectors/initial_access.py</code> &mdash; T1566.001 Spearphishing process-spawn detection</div>
+      <div><code>detectors/persistence.py</code> &mdash; T1053.005 / T1546.003 Scheduled task &amp; WMI subscription alerting</div>
+      <div><code>detectors/lotl.py</code> &mdash; T1059.001 Living-off-the-land PowerShell detection</div>
+      <div><code>detectors/lateral.py</code> &mdash; T1021.002 SMB lateral movement detection</div>
+      <div><code>detectors/timestomp.py</code> &mdash; T1070.006 Timestomp anomaly detection</div>
+    </div>
+    <p style="margin-top:1.5rem;">Source: <a href="https://github.com/xuanlinnnnn/Hunting-tool" target="_blank" rel="noopener">github.com/xuanlinnnnn/Hunting-tool</a></p>
+  </div>
+</body>
+</html>
