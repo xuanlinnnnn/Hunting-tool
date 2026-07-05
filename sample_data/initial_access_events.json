@@ -1,0 +1,47 @@
+[
+  {
+    "event_id": 1,
+    "timestamp": "2026-06-01T09:14:02",
+    "parent_image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+    "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "command_line": "powershell.exe -Command \"Write-Output done\"",
+    "host": "WKS-014",
+    "note": "MALICIOUS: Office document macro spawning PowerShell"
+  },
+  {
+    "event_id": 1,
+    "timestamp": "2026-06-01T09:20:11",
+    "parent_image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+    "image": "C:\\Windows\\System32\\cmd.exe",
+    "command_line": "cmd.exe /c whoami",
+    "host": "WKS-022",
+    "note": "MALICIOUS: Office macro spawning cmd.exe"
+  },
+  {
+    "event_id": 1,
+    "timestamp": "2026-06-01T09:31:44",
+    "parent_image": "C:\\Windows\\explorer.exe",
+    "image": "C:\\Windows\\System32\\notepad.exe",
+    "command_line": "notepad.exe report.txt",
+    "host": "WKS-014",
+    "note": "BENIGN: user opening notepad from the shell"
+  },
+  {
+    "event_id": 1,
+    "timestamp": "2026-06-01T09:33:09",
+    "parent_image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+    "image": "C:\\Windows\\System32\\spool\\drivers\\x64\\3\\splwow64.exe",
+    "command_line": "splwow64.exe 12345",
+    "host": "WKS-014",
+    "note": "BENIGN: Word printing helper process, not a shell"
+  },
+  {
+    "event_id": 1,
+    "timestamp": "2026-06-01T09:40:00",
+    "parent_image": "C:\\Windows\\System32\\services.exe",
+    "image": "C:\\Windows\\System32\\svchost.exe",
+    "command_line": "svchost.exe -k netsvcs",
+    "host": "WKS-014",
+    "note": "BENIGN: normal service host startup"
+  }
+]

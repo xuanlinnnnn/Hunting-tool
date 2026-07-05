@@ -1,0 +1,65 @@
+[
+  {
+    "path": "C:\\Windows\\System32\\svchost_helper.dll",
+    "si_created": "2019-03-18T08:12:00",
+    "si_modified": "2019-03-18T08:12:00",
+    "fn_created": "2026-06-01T17:44:12",
+    "fn_modified": "2026-06-01T17:44:12",
+    "host": "WKS-014",
+    "note": "MALICIOUS: $SI backdated 7 years, $FN still shows the real drop time -- classic timestomp"
+  },
+  {
+    "path": "C:\\Windows\\Temp\\upd_cache\\a1.tmp",
+    "si_created": "2019-01-01T00:00:00",
+    "si_modified": "2019-01-01T00:00:00",
+    "fn_created": "2019-01-01T00:00:00",
+    "fn_modified": "2019-01-01T00:00:00",
+    "host": "WKS-014",
+    "note": "MALICIOUS cluster (1/4): dropped file copying a neighbouring OS timestamp"
+  },
+  {
+    "path": "C:\\ProgramData\\Cache\\net\\b2.tmp",
+    "si_created": "2019-01-01T00:00:00",
+    "si_modified": "2019-01-01T00:00:00",
+    "fn_created": "2019-01-01T00:00:00",
+    "fn_modified": "2019-01-01T00:00:00",
+    "host": "WKS-014",
+    "note": "MALICIOUS cluster (2/4): different directory, identical timestamp"
+  },
+  {
+    "path": "C:\\Users\\Public\\Libraries\\c3.tmp",
+    "si_created": "2019-01-01T00:00:00",
+    "si_modified": "2019-01-01T00:00:00",
+    "fn_created": "2019-01-01T00:00:00",
+    "fn_modified": "2019-01-01T00:00:00",
+    "host": "WKS-014",
+    "note": "MALICIOUS cluster (3/4): different directory, identical timestamp"
+  },
+  {
+    "path": "C:\\PerfLogs\\Admin\\d4.tmp",
+    "si_created": "2019-01-01T00:00:00",
+    "si_modified": "2019-01-01T00:00:00",
+    "fn_created": "2019-01-01T00:00:00",
+    "fn_modified": "2019-01-01T00:00:00",
+    "host": "WKS-014",
+    "note": "MALICIOUS cluster (4/4): 4th unrelated directory sharing the same timestamp -- crosses the cluster threshold"
+  },
+  {
+    "path": "C:\\Users\\alice\\Documents\\quarterly_report.docx",
+    "si_created": "2026-05-30T09:00:00",
+    "si_modified": "2026-05-30T09:15:00",
+    "fn_created": "2026-05-30T09:00:00",
+    "fn_modified": "2026-05-30T09:15:00",
+    "host": "WKS-014",
+    "note": "BENIGN: normal document, $SI and $FN agree, unique timestamp"
+  },
+  {
+    "path": "C:\\Users\\alice\\Downloads\\installer.exe",
+    "si_created": "2026-05-31T14:22:00",
+    "si_modified": "2026-05-31T14:22:00",
+    "fn_created": "2026-05-31T14:22:00",
+    "fn_modified": "2026-05-31T14:22:00",
+    "host": "WKS-014",
+    "note": "BENIGN: freshly downloaded file, timestamps agree"
+  }
+]

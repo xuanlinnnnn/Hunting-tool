@@ -1,0 +1,38 @@
+[
+  {
+    "event_id": 1,
+    "timestamp": "2026-06-01T09:14:05",
+    "parent_image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+    "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "command_line": "powershell.exe -WindowStyle Hidden -Enc SQBFAFgA...==",
+    "host": "WKS-014",
+    "note": "MALICIOUS: Office parent + hidden window + encoded command"
+  },
+  {
+    "event_id": 1,
+    "timestamp": "2026-06-01T11:00:00",
+    "parent_image": "C:\\Windows\\explorer.exe",
+    "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "command_line": "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Enc SQBFAFgA...==",
+    "host": "WKS-030",
+    "note": "MALICIOUS: expected parent but 3 stealth flags stacked together"
+  },
+  {
+    "event_id": 1,
+    "timestamp": "2026-06-01T11:15:00",
+    "parent_image": "C:\\Windows\\explorer.exe",
+    "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "command_line": "powershell.exe Get-Process",
+    "host": "WKS-030",
+    "note": "BENIGN: user manually opening PowerShell, no stealth flags"
+  },
+  {
+    "event_id": 1,
+    "timestamp": "2026-06-01T11:20:00",
+    "parent_image": "C:\\Windows\\explorer.exe",
+    "image": "C:\\Windows\\System32\\cmd.exe",
+    "command_line": "cmd.exe /c dir",
+    "host": "WKS-030",
+    "note": "BENIGN: not PowerShell, should be skipped entirely"
+  }
+]

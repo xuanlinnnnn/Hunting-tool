@@ -1,0 +1,53 @@
+[
+  {
+    "event_id": 4698,
+    "timestamp": "2026-06-01T10:02:00",
+    "task_name": "MicrosoftEdgeUpdateTaskMachineUA",
+    "author": "NT AUTHORITY\\SYSTEM",
+    "command": "powershell.exe -enc SQBFAFgA...==",
+    "host": "WKS-014",
+    "note": "MALICIOUS: masquerading task name, encoded PowerShell payload"
+  },
+  {
+    "event_id": 4698,
+    "timestamp": "2026-06-01T10:05:00",
+    "task_name": "Microsoft\\Windows\\Update\\UsoPrivate",
+    "author": "NT AUTHORITY\\SYSTEM",
+    "command": "usoclient.exe StartScan",
+    "host": "WKS-014",
+    "note": "BENIGN: baselined Windows Update task"
+  },
+  {
+    "event_id": 4702,
+    "timestamp": "2026-06-01T10:07:00",
+    "task_name": "OneDrive Standalone Update Task-S-1-5-21",
+    "author": "CORP\\alice",
+    "command": "OneDriveSetup.exe /update",
+    "host": "WKS-014",
+    "note": "BENIGN: baselined OneDrive update task"
+  },
+  {
+    "event_id": 19,
+    "timestamp": "2026-06-01T10:10:00",
+    "operation": "EventFilter",
+    "namespace": "root\\subscription",
+    "host": "WKS-014",
+    "note": "MALICIOUS: WMI event filter creation, never expected here"
+  },
+  {
+    "event_id": 20,
+    "timestamp": "2026-06-01T10:10:02",
+    "operation": "EventConsumer",
+    "namespace": "root\\subscription",
+    "host": "WKS-014",
+    "note": "MALICIOUS: WMI consumer creation"
+  },
+  {
+    "event_id": 21,
+    "timestamp": "2026-06-01T10:10:03",
+    "operation": "FilterToConsumerBinding",
+    "namespace": "root\\subscription",
+    "host": "WKS-014",
+    "note": "MALICIOUS: WMI filter-to-consumer binding, completes the persistence chain"
+  }
+]

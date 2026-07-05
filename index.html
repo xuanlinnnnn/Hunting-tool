@@ -18,7 +18,7 @@
       padding: 2rem;
       box-sizing: border-box;
     }
-    .wrap { max-width: 640px; }
+    .wrap { max-width: 680px; }
     h1 { font-size: 2rem; margin-bottom: 0.5rem; }
     p { color: #9AA5B1; line-height: 1.6; }
     .badge {
@@ -32,9 +32,7 @@
       padding: 0.25rem 0.75rem;
       margin-bottom: 1rem;
     }
-    a {
-      color: #4EA1FF;
-    }
+    a { color: #4EA1FF; }
     .list {
       text-align: left;
       margin-top: 1.5rem;
@@ -44,24 +42,51 @@
       padding: 1rem 1.5rem;
     }
     .list code { color: #37E8A0; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid #1B2430;
+      font-size: 0.85rem;
+    }
+    .row:last-child { border-bottom: none; }
+    .row .status { color: #37E8A0; flex-shrink: 0; white-space: nowrap; }
+    .test-note {
+      margin-top: 1.25rem;
+      font-size: 0.82rem;
+      background: rgba(55,232,160,0.06);
+      border: 1px solid rgba(55,232,160,0.3);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      text-align: left;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="badge">Detection Tooling &middot; Work in Progress</div>
+    <div class="badge">Detection Tooling &middot; Written &amp; Test-Verified</div>
     <h1>Hunting-tool</h1>
     <p>
-      Detection companion for the <a href="https://github.com/xuanlinnnnn/KillChainRail_APT_Demo" target="_blank" rel="noopener">KillChainRail APT Simulation</a>.
-      Each detector here maps to a kill-chain stage and MITRE ATT&amp;CK technique demonstrated in that project.
+      Detection companion for the <a href="https://xuanlinnnnn.github.io/KillChainRail_APT_Demo/" target="_blank" rel="noopener">KillChainRail APT Simulation</a>.
+      Each detector maps to one kill-chain stage and MITRE ATT&amp;CK technique from that project.
     </p>
     <div class="list">
-      <div><code>detectors/initial_access.py</code> &mdash; T1566.001 Spearphishing process-spawn detection</div>
-      <div><code>detectors/persistence.py</code> &mdash; T1053.005 / T1546.003 Scheduled task &amp; WMI subscription alerting</div>
-      <div><code>detectors/lotl.py</code> &mdash; T1059.001 Living-off-the-land PowerShell detection</div>
-      <div><code>detectors/lateral.py</code> &mdash; T1021.002 SMB lateral movement detection</div>
-      <div><code>detectors/timestomp.py</code> &mdash; T1070.006 Timestomp anomaly detection</div>
+      <div class="row"><span><code>detectors/initial_access.py</code> &mdash; T1566.001</span><span class="status">2/2 malicious flagged</span></div>
+      <div class="row"><span><code>detectors/persistence.py</code> &mdash; T1053.005 / T1546.003</span><span class="status">4/4 malicious flagged</span></div>
+      <div class="row"><span><code>detectors/lotl.py</code> &mdash; T1059.001</span><span class="status">2/2 malicious flagged</span></div>
+      <div class="row"><span><code>detectors/lateral.py</code> &mdash; T1021.002</span><span class="status">1/1 malicious flagged</span></div>
+      <div class="row"><span><code>detectors/timestomp.py</code> &mdash; T1070.006</span><span class="status">5/5 malicious flagged</span></div>
     </div>
-    <p style="margin-top:1.5rem;">Source: <a href="https://github.com/xuanlinnnnn/Hunting-tool" target="_blank" rel="noopener">github.com/xuanlinnnnn/Hunting-tool</a></p>
+    <div class="test-note">
+      <b style="color:#EDF2F7">Verified, not just written:</b> all five detectors are backed by synthetic
+      sample data (a deliberate mix of malicious and benign events) and a 26-case unit test suite —
+      each detector correctly flags every malicious sample and stays silent on every benign one.
+      <code>python -m unittest discover -s tests -t . -v</code> passes clean.
+      EDR/AMSI bypass (T1562 / T1027) has no detector here on purpose — no working bypass was ever
+      built to detect against, so it stays an honest open backlog item rather than a fabricated one.
+    </div>
+    <p style="margin-top:1.5rem;">Source &amp; tests: <a href="https://github.com/xuanlinnnnn/Hunting-tool" target="_blank" rel="noopener">github.com/xuanlinnnnn/Hunting-tool</a></p>
   </div>
 </body>
 </html>
